@@ -102,8 +102,8 @@ namespace MIS
 
     public slots:
         void setActive(bool _active);
-        void setTranslationSensitivity(int _translationSensitivity);
-        void setRotationSensitivity(int _rotationSensitivity);
+        void setTranslationSensitivity(float _translationSensitivity);
+        void setRotationSensitivity(float _rotationSensitivity);
         void setVerticalAxisEnabled(const bool& _verticalAxisEnabled);
         void setOnGroundEnabled(const bool& _onGroundEnabled);
         void setMouseCaptureEnabled(bool enabled);

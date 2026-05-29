@@ -1,0 +1,6 @@
+# IDE Visual Studio
+.vs/
+
+# Builds
+build/
+out/

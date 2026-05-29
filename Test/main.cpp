@@ -20,8 +20,8 @@ int main(int argc, char* argv[])
 	engine.initialize();
 
 	CameraController cameraController(&engine);
-	cameraController.setTranslationSensitivity(10);
-	cameraController.setRotationSensitivity(10);
+	cameraController.setTranslationSensitivity(5.0);
+	cameraController.setRotationSensitivity(5.0);
 
 	QString diskRoot;
 #ifdef _WIN32

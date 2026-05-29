@@ -1,5 +1,4 @@
 cmake_minimum_required(VERSION 3.16)
-
 project(Engine3D VERSION 2.6.8)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 set(CMAKE_AUTOUIC ON)
@@ -29,11 +28,21 @@ include(cmake/FindQt.cmake)
 
 ### GLM ###
 find_package(glm)
+
 if(WIN32)
+
+    if(NOT GLM_INCLUDE_DIRS)
+        get_filename_component(GLM_ROOT "${glm_DIR}/../.." ABSOLUTE)
+        set(GLM_INCLUDE_DIRS "${GLM_ROOT}/include")
+    endif()
+
+
     if(glm_VERSION_MAJOR EQUAL 0 AND glm_VERSION_MINOR EQUAL 9 AND glm_VERSION_PATCH EQUAL 9 AND glm_VERSION_TWEAK EQUAL 9)
         set(GLM_INCLUDE_DIRS ${glm_DIR}/../../../include)
     endif()
+
 endif()
+
 
 ### CONTROLLER ###
 set(WITH_CONTROLLER ON CACHE BOOL "Include controller functions")
@@ -44,12 +53,22 @@ if(WITH_CONTROLLER)
 endif()
 
 ## OPENCV ###
+
 set(WITH_OPENCV OFF CACHE BOOL "Include OpenCV functions")
 if(ANDROID)
     set(OpenCV_DIR "" CACHE PATH "OpenCV directory")
 endif()
-if(WITH_OPENCV)
+if(WITH_OPENCV)    
+    
     include(cmake/FindOpenCV.cmake)
+
+    target_include_directories(Engine3D PRIVATE
+        ${OpenCV_INCLUDE_ROOT}
+    )
+
+    target_link_libraries(Engine3D PRIVATE
+        ${OpenCV_LIBS}
+    )
 endif()
 
 ### ViSP ###
@@ -152,6 +171,10 @@ else()
     )
 endif()
 
+if(MSVC)
+    target_compile_definitions(Engine3D PUBLIC GLM_ENABLE_EXPERIMENTAL)    
+endif()
+
 target_include_directories(Engine3D PRIVATE
     ${GLM_INCLUDE_DIRS}
     ${VISP_INCLUDE_DIRS}
@@ -195,6 +218,13 @@ if(WIN32)
 
     if(GENERATE_DOXYGEN)
         install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/html/ DESTINATION doc)
+    endif()
+
+    if(WITH_OPENCV)
+        install(DIRECTORY ${OpenCV_INCLUDE_ROOT}/opencv2
+            DESTINATION include/3rdParty/OpenCV
+            FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp"
+        )
     endif()
 
     file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/Engine3DExtras.cmake "set(Engine3D_VERSION ${Engine3D_VERSION})\n")

@@ -42,7 +42,8 @@ list(APPEND QT_PLUGINS
     platforms/qminimal
     platforms/qoffscreen
     platforms/qwindows
-    styles/qwindowsvistastyle
+    #styles/qwindowsvistastyle
+    styles/qmodernwindowsstyle
     imageformats/qjpeg
 )
 

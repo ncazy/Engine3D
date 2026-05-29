@@ -522,12 +522,12 @@ namespace MIS
         }
     }
 
-    void CameraController::setTranslationSensitivity(int _translationSensitivity)
+    void CameraController::setTranslationSensitivity(float _translationSensitivity)
     {
         translationSensitivity = _translationSensitivity;
     }
 
-    void CameraController::setRotationSensitivity(int _rotationSensitivity)
+    void CameraController::setRotationSensitivity(float _rotationSensitivity)
     {
         rotationSensitivity = _rotationSensitivity;
     }

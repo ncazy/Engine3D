@@ -24,8 +24,8 @@ int main(int argc, char* argv[])
 	//Création d'une instance de CameraController associée à engine
 	CameraController cameraController(&engine);
 	//Définition des sensibilités en translation et rotation
-	cameraController.setTranslationSensitivity(5);
-	cameraController.setRotationSensitivity(5);
+	cameraController.setTranslationSensitivity(5.0);
+	cameraController.setRotationSensitivity(5.0);
 
 	//Démarrage de la VR
 	engine.startVR();
